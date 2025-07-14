@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TVA CTF Platform{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tva-primary: #1a1a1a;
+            --tva-secondary: #2d2d2d;
+            --tva-amber: #f59e0b;
+            --tva-dark-amber: #d97706;
+            --tva-gold: #fbbf24;
+            --tva-orange: #fb923c;
+            --tva-cream: #fef3c7;
+            --tva-bronze: #92400e;
+            --card-bg: #262626;
+            --navbar-bg: #1f1f1f;
+            --text-main: #f5f5f5;
+            --text-muted: #9ca3af;
+            --glow-amber: #f59e0b;
+            --bright-amber: #fbbf24;
+        }
+
+        body {
+            background: 
+                linear-gradient(135deg, var(--tva-primary) 0%, #0f0f0f 50%, var(--tva-secondary) 100%),
+                radial-gradient(circle at 25% 25%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(251, 191, 36, 0.05) 0%, transparent 50%);
+            min-height: 100vh;
+            font-family: 'Space Mono', 'Consolas', monospace;
+            color: var(--text-main);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* TVA Grid Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(245, 158, 11, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* TVA Circuit Pattern */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 40% 40%, rgba(245, 158, 11, 0.05) 0%, transparent 25%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, var(--navbar-bg) 0%, rgba(245, 158, 11, 0.1) 50%, var(--navbar-bg) 100%) !important;
+            border-bottom: 3px solid var(--glow-amber);
+            box-shadow: 
+                0 4px 25px rgba(245, 158, 11, 0.3),
+                inset 0 1px 0 rgba(245, 158, 11, 0.2);
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 98px,
+                rgba(245, 158, 11, 0.1) 100px
+            );
+            pointer-events: none;
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--glow-amber) !important;
+            text-shadow: 
+                0 0 10px var(--glow-amber),
+                0 0 20px rgba(245, 158, 11, 0.5),
+                0 0 30px rgba(245, 158, 11, 0.3);
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .navbar-brand::before {
+            content: '⧖ ';
+            color: var(--tva-gold);
+            text-shadow: 0 0 15px var(--tva-gold);
+        }
+
+        .nav-link {
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem;
+            color: var(--glow-amber) !important;
+            text-shadow: 0 0 8px var(--glow-amber);
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            margin: 0 2px;
+            padding: 8px 15px !important;
+        }
+
+        .nav-link:hover {
+            color: var(--tva-gold) !important;
+            text-shadow: 0 0 15px var(--tva-gold);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            background: rgba(251, 191, 36, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(245, 158, 11, 0.08) 100%);
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            box-shadow: 
+                0 8px 32px rgba(245, 158, 11, 0.2),
+                inset 0 1px 0 rgba(245, 158, 11, 0.1);
+            color: var(--text-main);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--glow-amber), transparent);
+            transition: left 0.8s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .challenge-card {
+            transition: all 0.4s ease;
+            cursor: pointer;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--glow-amber);
+            position: relative;
+        }
+
+        .challenge-card::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 8px;
+            height: 8px;
+            background: var(--glow-amber);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--glow-amber);
+            animation: pulse-dot 2s infinite;
+        }
+
+        .challenge-card:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(245, 158, 11, 0.3),
+                0 0 25px rgba(245, 158, 11, 0.2);
+            border-left: 4px solid var(--tva-gold);
+        }
+
+        .challenge-solved {
+            border-left: 4px solid var(--tva-gold);
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, var(--card-bg) 100%);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+        }
+
+        .challenge-solved::after {
+            background: var(--tva-gold);
+            box-shadow: 0 0 10px var(--tva-gold);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--glow-amber), var(--bright-amber));
+            border: 2px solid var(--glow-amber);
+            border-radius: 8px;
+            color: var(--tva-primary);
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: none;
+            box-shadow: 
+                0 4px 15px rgba(245, 158, 11, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+            background: linear-gradient(45deg, var(--bright-amber), var(--tva-gold));
+            border-color: var(--tva-gold);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, var(--tva-gold), var(--tva-amber));
+            border: 2px solid var(--tva-gold);
+            border-radius: 8px;
+            color: var(--tva-primary);
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 4px 15px rgba(251, 191, 36, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-content {
+            border-radius: 12px;
+            border: 2px solid rgba(245, 158, 11, 0.4);
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(245, 158, 11, 0.05) 100%);
+            color: var(--text-main);
+            box-shadow: 0 20px 60px rgba(245, 158, 11, 0.3);
+        }
+
+        .category-badge {
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .category-web { background: var(--glow-amber); color: var(--tva-primary); }
+        .category-crypto { background: var(--tva-gold); color: var(--tva-primary); }
+        .category-reverse { background: var(--tva-amber); color: var(--tva-primary); }
+        .category-pwn { background: var(--tva-bronze); color: var(--text-main); }
+        .category-misc { background: var(--bright-amber); color: var(--tva-primary); }
+        .category-forensics { background: var(--tva-orange); color: var(--tva-primary); }
+
+        .alert {
+            border-radius: 8px;
+            border: 2px solid rgba(245, 158, 11, 0.4);
+            background: linear-gradient(90deg, var(--card-bg) 80%, rgba(245, 158, 11, 0.1) 100%);
+            color: var(--glow-amber);
+            font-family: 'Space Mono', monospace;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15);
+        }
+
+        /* TVA-style headings */
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', monospace;
+            color: var(--glow-amber);
+            text-shadow: 
+                0 0 10px var(--glow-amber),
+                0 0 20px rgba(245, 158, 11, 0.5);
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        h1::before, h2::before {
+            content: '⧗ ';
+            color: var(--tva-gold);
+            text-shadow: 0 0 15px var(--tva-gold);
+        }
+
+        /* TVA flicker animation */
+        @keyframes tva-flicker {
+            0%, 100% { 
+                opacity: 1; 
+                text-shadow: 
+                    0 0 15px var(--glow-amber),
+                    0 0 30px rgba(245, 158, 11, 0.5);
+            }
+            25% { 
+                opacity: 0.8; 
+                text-shadow: 
+                    0 0 20px var(--glow-amber),
+                    0 0 40px rgba(245, 158, 11, 0.7);
+            }
+            50% { 
+                opacity: 0.9; 
+                text-shadow: 
+                    0 0 25px var(--tva-gold),
+                    0 0 50px rgba(251, 191, 36, 0.6);
+            }
+            75% { 
+                opacity: 0.85; 
+                text-shadow: 
+                    0 0 18px var(--glow-amber),
+                    0 0 35px rgba(245, 158, 11, 0.6);
+            }
+        }
+
+        .flicker {
+            animation: tva-flicker 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+                box-shadow: 0 0 10px var(--glow-amber);
+            }
+            50% { 
+                opacity: 0.6; 
+                transform: scale(1.2);
+                box-shadow: 0 0 20px var(--glow-amber);
+            }
+        }
+
+        @keyframes tva-glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(245, 158, 11, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), 0 0 30px rgba(245, 158, 11, 0.2); }
+        }
+
+        .challenge-card {
+            animation: tva-glow 4s infinite ease-in-out;
+        }
+
+        /* TVA Score styling */
+        .text-warning {
+            color: var(--tva-gold) !important;
+            text-shadow: 0 0 10px var(--tva-gold);
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+        }
+
+        /* TVA Timeline effect */
+        .container {
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--glow-amber), transparent, var(--glow-amber));
+            opacity: 0.3;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <nav class="navbar navbar-expand-lg navbar-dark" style="min-height: 120px; max-width: 100vw;">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold flicker" href="{% url 'ctf:challenges' %}">
+                TVA CTF
+            </a>
+            <div class="d-flex align-items-center ms-auto">
+                <div class="navbar-nav me-4">
+                    <a class="nav-link" href="{% url 'ctf:rules' %}"><i class="fas fa-scroll"></i> Sacred Timeline</a>
+                    <a class="nav-link" href="{% url 'ctf:challenges' %}"><i class="fas fa-exclamation-triangle"></i> Variants</a>
+                    <a class="nav-link" href="{% url 'ctf:leaderboard' %}"><i class="fas fa-crown"></i> Time Keepers</a>
+                </div>
+                <div class="navbar-nav">
+                    <span class="nav-link text-warning fw-bold">
+                        <span id="user-score">
+                            <i class="fas fa-hourglass-half"></i> {{ user.userprofile.total_score|default:0 }}
+                        </span>
+                        <script>
+                        function updateUserScore(newScore) {
+                            document.getElementById('user-score').innerHTML = `<i class="fas fa-hourglass-half"></i> ${newScore}`;
+                        }
+                        </script>
+                    </span>
+                    <a class="nav-link" href="{% url 'ctf:logout' %}">
+                        <i class="fas fa-door-open"></i> Prune
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container mt-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
